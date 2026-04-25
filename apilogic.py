@@ -11,7 +11,7 @@ def get_weather_by_city(city = 'Moscow', timeout=5):
     try:
         r = requests.get(url, params=params, timeout=timeout)
         r.raise_for_status()
-        return get_tiny_json(r.json())
+        return _get_tiny_json(r.json())
 
     # КАк обрабатывать?
     # 1 в функции
@@ -20,7 +20,7 @@ def get_weather_by_city(city = 'Moscow', timeout=5):
         print(e)
         return None
 
-def get_tiny_json(res):
+def _get_tiny_json(res):
 
         example = {
         "current_condition": [
@@ -36,6 +36,8 @@ def get_tiny_json(res):
         tiny_res = {k: res["current_condition"][0][k] for k in example['current_condition'][0] }
         with open('tiny_weather.json', 'w') as f:
             json.dump(tiny_res, f, indent=2)
+        
+        return True
 
 
 if __name__ == '__main__':
